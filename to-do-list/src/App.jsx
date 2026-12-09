@@ -1,14 +1,21 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { Tarea } from './models/tarea-model'
 import './App.css'
 
 function App() {
-  
+  const [ tareas, setTareas ] = useState ([])
+
+  function addTarea (description) {
+    const text = description.trim()
+    if (!text) return
+
+    const newTarea = new Tarea ( text )
+    setTareas ( currentTareas => [...currentTareas, newTarea])
+  }
   return (
     <>
-     
+    <Form onAdd = {addTarea} /> 
+    <p>{ tareas.length} tareas</p>
     </>
   )
 }
