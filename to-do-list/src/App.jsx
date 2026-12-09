@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Tarea } from './models/tarea-model'
+import  Form from './components/form'
 import './App.css'
 
 function App() {
