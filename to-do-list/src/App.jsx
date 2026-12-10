@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Tarea } from './models/tarea-model'
-import  Form from './components/form'
+import Form from './components/Form.jsx'
+import ListaTareas from './components/ListaTareas.jsx'
 import './App.css'
 
 function App() {
@@ -15,8 +16,9 @@ function App() {
   }
   return (
     <>
-    <Form onAdd = {addTarea} /> 
-    <p>{ tareas.length} tareas</p>
+      <Form onAdd = {addTarea} />
+      <p>{tareas.length} tareas</p>
+      <ListaTareas tareas = {tareas} />
     </>
   )
 }
