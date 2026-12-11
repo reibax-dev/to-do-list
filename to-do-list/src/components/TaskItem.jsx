@@ -9,7 +9,7 @@ export default function TaskItem({ task, onToggle, onDelete }) {
         />
         {task.description}
       </label>
-      <button type = "button" onClick = {() => onDelete(task.id)}>
+      <button type = "button" aria-label = "Delete task" onClick = {() => onDelete(task.id)}>
          ❌
       </button>
     </li>
