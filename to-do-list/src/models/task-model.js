@@ -1,7 +1,7 @@
 
 import { v4 as uuid } from 'uuid' ;
 
-export class Tarea {
+export class Task {
 
 /**
  * @uuid {String} Genera un identificador único para cada tarea

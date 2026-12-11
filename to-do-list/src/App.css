@@ -1,0 +1,4 @@
+.task-filters button[aria-pressed='true'] {
+  background-color: var(--accent-bg);
+  font-weight: bold;
+}
