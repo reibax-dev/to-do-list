@@ -1,24 +1,33 @@
 import { useState } from 'react'
-import { Tarea } from './models/tarea-model'
+import { Task } from './models/task-model.js'
 import Form from './components/Form.jsx'
-import ListaTareas from './components/ListaTareas.jsx'
+import TaskList from './components/TaskList.jsx'
 import './App.css'
 
 function App() {
-  const [ tareas, setTareas ] = useState ([])
+  const [ tasks, setTasks ] = useState ([])
 
-  function addTarea (description) {
+  function addTask (description) {
     const text = description.trim()
     if (!text) return
 
-    const newTarea = new Tarea ( text )
-    setTareas ( currentTareas => [...currentTareas, newTarea])
+    const newTask = new Task ( text )
+    setTasks(currentTasks => [...currentTasks, newTask])
   }
+
+  function toggleTask(id) {
+    setTasks(currentTasks => currentTasks.map(task => {
+      if (task.id !== id) return task
+
+      return { ...task, done: !task.done }
+    }))
+  }
+
   return (
     <>
-      <Form onAdd = {addTarea} />
-      <p>{tareas.length} tareas</p>
-      <ListaTareas tareas = {tareas} />
+      <Form onAdd = {addTask} />
+      <p>{tasks.length} tasks</p>
+      <TaskList tasks={tasks} onToggle={toggleTask} />
     </>
   )
 }
