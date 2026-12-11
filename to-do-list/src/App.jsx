@@ -12,24 +12,34 @@ function App() {
     if (!text) return
 
     const newTask = new Task ( text )
-    setTasks(currentTasks => [...currentTasks, newTask])
+    setTasks( currentTasks => [...currentTasks, newTask])
   }
 
   function toggleTask(id) {
-    setTasks(currentTasks => currentTasks.map(task => {
+    setTasks( currentTasks => currentTasks.map (task => {
       if (task.id !== id) return task
 
       return { ...task, done: !task.done }
     }))
   }
 
+  function deleteTask (id) {
+    setTasks( currentTasks => currentTasks.filter (task => {
+      if (task.id !== id) return task
+
+    }))
+  }
+
+
   return (
     <>
       <Form onAdd = {addTask} />
       <p>{tasks.length} tasks</p>
-      <TaskList tasks={tasks} onToggle={toggleTask} />
+      <TaskList tasks = {tasks} onToggle = { toggleTask } onDelete = { deleteTask }/>
     </>
   )
 }
 
 export default App
+  
+

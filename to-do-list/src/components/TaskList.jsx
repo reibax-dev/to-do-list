@@ -1,11 +1,11 @@
 import TaskItem from "./TaskItem.jsx";
 
 
-export default function TaskList({ tasks, onToggle }) {
+export default function TaskList({ tasks, onToggle, onDelete }) {
     return (
         <ul>
             { tasks.map( task => (
-                <TaskItem key={task.id} task={task} onToggle={onToggle} />
+                <TaskItem key = {task.id} task = {task} onToggle = {onToggle} onDelete = {onDelete} />
             ))}
         </ul>
     )
