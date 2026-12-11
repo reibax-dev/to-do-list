@@ -2,15 +2,15 @@
 
 export default function Filter ( { filter , setFilter }) {
     return (
-        <>
-        <button type = "button" onClick = {() => setFilter('pending')}>
+        <div className="task-filters">
+        <button type = "button"  aria-pressed = {filter === 'pending'} onClick = {() => setFilter('pending')}>
          Pending</button>
-        <button type = "button" onClick = {() => setFilter('all')}>
+        <button type = "button"  aria-pressed = {filter === 'all'}  onClick = {() => setFilter('all')}>
          All</button>
-        <button type = "button" onClick = {() => setFilter('completed')}>
+        <button type = "button"  aria-pressed = {filter === 'completed'} onClick = {() => setFilter('completed')}>
          Completed</button>
          
-        </>
+        </div>
     
     )
 }

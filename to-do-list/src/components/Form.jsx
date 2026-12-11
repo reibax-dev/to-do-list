@@ -20,7 +20,7 @@ export default function Form ( { onAdd }) {
                 onChange    = {event => setDescription(event.target.value)}
             />
             
-            <button type='submit'>ADD</button>
+            <button type='submit' aria-label = "Add task" >＋</button>
         </form>
     )
 }

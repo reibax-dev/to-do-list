@@ -3,6 +3,7 @@ import { Task } from './models/task-model.js'
 import Form from './components/Form.jsx'
 import TaskList from './components/TaskList.jsx'
 import TaskFilter from './components/TaskFilter.jsx'
+import TaskCount from './components/TaskCount.jsx'
 import './App.css'
 
 function App() {
@@ -32,6 +33,9 @@ function App() {
     }))
   }
 
+  const pendingCount = tasks.filter(task => !task.done).length
+  const completeCount = tasks.filter(task => task.done).length
+
   let visibleTasks = tasks
   if (filter === 'pending') {
     visibleTasks = tasks.filter(task => !task.done)
@@ -46,7 +50,7 @@ function App() {
       <p>{filter.toUpperCase()}</p>
       <TaskList tasks = {visibleTasks} onToggle = { toggleTask } onDelete = { deleteTask }/>
       <TaskFilter filter = {filter} setFilter = { setFilter} />
-      <p>{tasks.length} tasks</p>
+      <TaskCount totalCount = {tasks.length} pendingCount = {pendingCount} completeCount = {completeCount }/>
     </>
   )
 }
