@@ -6,8 +6,12 @@ import TaskFilter from './components/TaskFilter.jsx'
 import TaskCount from './components/TaskCount.jsx'
 import './App.css'
 
+function loadTask () {
+  return ([])
+}
+
 function App() {
-  const [ tasks, setTasks ] = useState ([])
+  const [ tasks, setTasks ] = useState ([ loadTask ])
   const [ filter , setFilter ] = useState ('all')
 
   function addTask (description) {
