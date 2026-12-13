@@ -24,9 +24,9 @@ function App() {
   const [ tasks, setTasks ] = useState ( loadTask)  
   const [ filter , setFilter ] = useState ('all')
 
-  useEffect(function saveTasks() {
+  useEffect (function saveTasks() {
     try {
-      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks))
+      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify (tasks))
     } catch (error) {
       console.warn('Could not save tasks to localStorage.', error)
     }
@@ -82,7 +82,7 @@ function App() {
     <>
       <Form onAdd = {addTask} />
       <p>{filter.toUpperCase()}</p>
-      <TaskList tasks = {visibleTasks} onToggle = { toggleTask } onDelete = { deleteTask }/>
+      <TaskList tasks = {visibleTasks} filter={filter} onToggle = { toggleTask } onDelete = { deleteTask }/>
       <TaskFilter filter = {filter} setFilter = { setFilter} />
       <TaskCount totalCount = {tasks.length} pendingCount = {pendingCount} completeCount = {completeCount }/>
     </>
