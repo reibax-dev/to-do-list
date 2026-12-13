@@ -4,6 +4,7 @@ import Form from './components/Form.jsx'
 import TaskList from './components/TaskList.jsx'
 import TaskFilter from './components/TaskFilter.jsx'
 import TaskCount from './components/TaskCount.jsx'
+import ThemeToggle from './components/ThemeToggle.jsx'
 import './App.css'
 
 const TASKS_STORAGE_KEY = 'todo-list-tasks'
@@ -27,6 +28,7 @@ function loadTask() {
 function App() {
   const [ tasks, setTasks ] = useState ( loadTask)  
   const [ filter , setFilter ] = useState ('all')
+  const [ theme , setTheme ] = useState ( 'light')
 
   useEffect (function saveTasks() {
     try {
@@ -35,6 +37,10 @@ function App() {
       console.warn('Could not save tasks to localStorage.', error)
     }
   }, [tasks])
+
+  useEffect(function applyTheme() {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
 
   /**
    * Añade una tarea si la descripción contiene texto.
@@ -91,6 +97,7 @@ function App() {
 
   return (
     <>
+      <ThemeToggle theme={theme} setTheme={setTheme} />
       <Form onAdd = {addTask} />
       <p>{filter.toUpperCase()}</p>
       <TaskList tasks = {visibleTasks} filter={filter} onToggle = { toggleTask } onDelete = { deleteTask }/>
