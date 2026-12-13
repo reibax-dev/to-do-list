@@ -8,10 +8,11 @@ import ThemeToggle from './components/ThemeToggle.jsx'
 import './App.css'
 
 const TASKS_STORAGE_KEY = 'todo-list-tasks'
+const THEME_STORAGE_KEY = 'todo-list-theme'
 
 /**
  * Recupera la lista guardada en localStorage.
- * @returns {{id: string, description: string, done: boolean}[]} Tareas guardadas o un array vacío si no hay una lista que se pueda leer.
+ * @returns {{id: string, description: string, done: boolean}[]} Tareas válidas guardadas o un array vacío si no se puede recuperar ninguna.
  */
 function loadTask() {
   try {
@@ -19,16 +20,36 @@ function loadTask() {
     if (savedTasks === null) return []
 
     const tasks = JSON.parse(savedTasks)
-    return Array.isArray(tasks) ? tasks : []
+    if (!Array.isArray(tasks)) return []
+
+    return tasks.filter(task =>
+      task !== null &&
+      typeof task === 'object' &&
+      typeof task.id === 'string' &&
+      typeof task.description === 'string' &&
+      typeof task.done === 'boolean'
+    )
   } catch {
     return []
+  }
+}
+
+/**
+ * Recupera la preferencia de tema guardada.
+ * @returns {'light' | 'dark'} Tema guardado o claro por defecto.
+ */
+function loadTheme() {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light'
+  } catch {
+    return 'light'
   }
 }
 
 function App() {
   const [ tasks, setTasks ] = useState ( loadTask)  
   const [ filter , setFilter ] = useState ('all')
-  const [ theme , setTheme ] = useState ( 'light')
+  const [theme, setTheme] = useState(loadTheme)
 
   useEffect (function saveTasks() {
     try {
@@ -40,6 +61,12 @@ function App() {
 
   useEffect(function applyTheme() {
     document.documentElement.dataset.theme = theme
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme)
+    } catch (error) {
+      console.warn('Could not save theme to localStorage.', error)
+    }
   }, [theme])
 
   /**
