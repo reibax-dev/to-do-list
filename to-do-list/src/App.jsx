@@ -8,6 +8,10 @@ import './App.css'
 
 const TASKS_STORAGE_KEY = 'todo-list-tasks'
 
+/**
+ * Recupera la lista guardada en localStorage.
+ * @returns {{id: string, description: string, done: boolean}[]} Tareas guardadas o un array vacío si no hay una lista que se pueda leer.
+ */
 function loadTask() {
   try {
     const savedTasks = localStorage.getItem(TASKS_STORAGE_KEY)
@@ -89,7 +93,7 @@ function App() {
     <>
       <Form onAdd = {addTask} />
       <p>{filter.toUpperCase()}</p>
-      <TaskList tasks = {visibleTasks} onToggle = { toggleTask } onDelete = { deleteTask }/>
+      <TaskList tasks = {visibleTasks} filter={filter} onToggle = { toggleTask } onDelete = { deleteTask }/>
       <TaskFilter filter = {filter} setFilter = { setFilter} />
       <TaskCount totalCount = {tasks.length} pendingCount = {pendingCount} completeCount = {completeCount } onDeleteCompleted={deleteCompleted} />
     </>
