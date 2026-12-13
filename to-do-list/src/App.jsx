@@ -32,6 +32,10 @@ function App() {
     }
   }, [tasks])
 
+  /**
+   * Añade una tarea si la descripción contiene texto.
+   * @param {string} description - Texto introducido en el formulario.
+   */
   function addTask (description) {
     const text = description.trim()
     if (!text) return
@@ -40,6 +44,10 @@ function App() {
     setTasks( currentTasks => [...currentTasks, newTask])
   }
 
+  /**
+   * Marca o desmarca una tarea como completada.
+   * @param {string} id - Identificador único de la tarea que se quiere cambiar.
+   */
   function toggleTask(id) {
     setTasks( currentTasks => currentTasks.map (task => {
       if (task.id !== id) return task
@@ -48,6 +56,10 @@ function App() {
     }))
   }
 
+  /**
+   * Borra una tarea de la lista.
+   * @param {string} id - Identificador único de la tarea que se quiere borrar.
+   */
   function deleteTask (id) {
     setTasks( currentTasks => currentTasks.filter (task => {
       if (task.id !== id) return task
