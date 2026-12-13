@@ -9,7 +9,7 @@ export default function ThemeToggle({ theme, setTheme }) {
 
   return (
     <button type="button" onClick={() => setTheme(nextTheme)}>
-      {nextTheme.toUpperCase()} MODE
+      {nextTheme.toUpperCase()} 
     </button>
   )
 }
