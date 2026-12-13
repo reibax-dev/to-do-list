@@ -1,7 +1,26 @@
 import TaskItem from "./TaskItem.jsx";
 
 
-export default function TaskList({ tasks, onToggle, onDelete }) {
+const messages = {
+    all: 'Any Task ?',
+    pending: 'No Pending Tasks',
+    completed: 'No Completed Tasks',
+}
+
+/**
+ * Muestra las tareas visibles y reenvía las acciones de cada fila.
+ * Si el filtro activo no tiene tareas visibles, muestra su mensaje de lista vacía.
+ * @param {object} props - Propiedades del componente.
+ * @param {{id: string, description: string, done: boolean}[]} props.tasks - Tareas visibles según el filtro activo.
+ * @param {'all' | 'pending' | 'completed'} props.filter - Filtro que determina el mensaje de lista vacía.
+ * @param {(id: string) => void} props.onToggle - Marca o desmarca la tarea con ese ID.
+ * @param {(id: string) => void} props.onDelete - Borra la tarea con ese ID.
+ */
+export default function TaskList({ tasks, filter, onToggle, onDelete }) {
+    if (tasks.length === 0) {
+        return <p> {messages[filter]}</p>
+    }
+
     return (
         <ul>
             { tasks.map( task => (

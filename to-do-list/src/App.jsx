@@ -24,14 +24,18 @@ function App() {
   const [ tasks, setTasks ] = useState ( loadTask)  
   const [ filter , setFilter ] = useState ('all')
 
-  useEffect(function saveTasks() {
+  useEffect (function saveTasks() {
     try {
-      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks))
+      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify (tasks))
     } catch (error) {
       console.warn('Could not save tasks to localStorage.', error)
     }
   }, [tasks])
 
+  /**
+   * Añade una tarea si la descripción contiene texto.
+   * @param {string} description - Texto introducido en el formulario.
+   */
   function addTask (description) {
     const text = description.trim()
     if (!text) return
@@ -40,6 +44,10 @@ function App() {
     setTasks( currentTasks => [...currentTasks, newTask])
   }
 
+  /**
+   * Marca o desmarca una tarea como completada.
+   * @param {string} id - Identificador único de la tarea que se quiere cambiar.
+   */
   function toggleTask(id) {
     setTasks( currentTasks => currentTasks.map (task => {
       if (task.id !== id) return task
@@ -48,6 +56,10 @@ function App() {
     }))
   }
 
+  /**
+   * Borra una tarea de la lista.
+   * @param {string} id - Identificador único de la tarea que se quiere borrar.
+   */
   function deleteTask (id) {
     setTasks( currentTasks => currentTasks.filter (task => {
       if (task.id !== id) return task
@@ -70,7 +82,7 @@ function App() {
     <>
       <Form onAdd = {addTask} />
       <p>{filter.toUpperCase()}</p>
-      <TaskList tasks = {visibleTasks} onToggle = { toggleTask } onDelete = { deleteTask }/>
+      <TaskList tasks = {visibleTasks} filter={filter} onToggle = { toggleTask } onDelete = { deleteTask }/>
       <TaskFilter filter = {filter} setFilter = { setFilter} />
       <TaskCount totalCount = {tasks.length} pendingCount = {pendingCount} completeCount = {completeCount }/>
     </>

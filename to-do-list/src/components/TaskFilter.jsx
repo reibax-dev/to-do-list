@@ -1,5 +1,11 @@
 
 
+/**
+ * Muestra los botones de filtro e indica cuál está activo.
+ * @param {object} props - Propiedades del componente.
+ * @param {'all' | 'pending' | 'completed'} props.filter - Filtro seleccionado.
+ * @param {(filter: 'all' | 'pending' | 'completed') => void} props.setFilter - Cambia el filtro activo.
+ */
 export default function Filter ( { filter , setFilter }) {
     return (
         <div className="task-filters">
