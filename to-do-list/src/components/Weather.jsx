@@ -1,17 +1,45 @@
-import { useState } from "react"
 
+import { useState , useEffect } from "react"
 
 
 export default function Weather ( )  {
     
     const [ weatherResults, setWeatherResults ] = useState ( null )
+    const [weatherError, setWeatherError] = useState(false)
+
+    useEffect(() => {
+        async function loadWeather() {
+            const params = new URLSearchParams({
+                latitude: cities.map(city => city.latitude).join(','),
+                longitude: cities.map(city => city.longitude).join(','),
+                current: 'temperature_2m,weather_code',
+            })
+
+            try {
+                const response = await fetch(
+                    `https://api.open-meteo.com/v1/forecast?${params}`
+                )
+                if (!response.ok) {
+                    throw new Error(`Weather request failed: ${response.status}`)
+                }
+
+                const results = await response.json()
+                setWeatherResults(results)
+            } catch {
+                setWeatherError(true)
+            }
+        }
+
+        loadWeather()
+    }, [])
 
  return (
     <div className="weather">
         <h3>Weather</h3>
 
       {cities.map((city) => {return <p key = {city.cityName}>{city.cityName}</p>})}
-       { (weatherResults === null ) &&  <p>Loading weather...</p> }
+       {weatherResults === null && !weatherError && <p>Loading weather...</p>}
+       {weatherError && <p>Weather unavailable</p>}
 
     </div>   
 )}

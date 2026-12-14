@@ -18,10 +18,10 @@ export default function TaskCount({ totalCount, pendingCount, completeCount, add
   ]
 
   return (
-    <dl className={styles.cards}>
+    <dl className = {styles.cards}>
       {stats.map(({ label, icon, count }) => (
-        <div key={label}>
-          <dt><Icon name={icon} />{label}</dt>
+        <div key = {label}>
+          <dt><Icon name = {icon} />{label}</dt>
           <dd>{count}</dd>
         </div>
       ))}
