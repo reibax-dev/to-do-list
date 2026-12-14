@@ -1,11 +1,17 @@
+import { useState } from "react"
+
 
 
 export default function Weather ( )  {
+    
+    const [ weatherResults, setWeatherResults ] = useState ( null )
 
  return (
     <div className="weather">
         <h3>Weather</h3>
-      {cities.map((city) => {return <p>{city.cityName}</p>})}
+
+      {cities.map((city) => {return <p key = {city.cityName}>{city.cityName}</p>})}
+       { (weatherResults === null ) &&  <p>Loading weather...</p> }
 
     </div>   
 )}
