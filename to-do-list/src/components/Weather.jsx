@@ -1,5 +1,6 @@
 
 import { useState , useEffect } from "react"
+import styles from "./Weather.module.css"
 
 
 /**
@@ -20,25 +21,25 @@ import { useState , useEffect } from "react"
 
 /**
  * Agrupa los códigos meteorológicos que se muestran con la misma descripción.
- * @type {{codes: number[], label: string}[]}
+ * @type {{codes: number[], label: string, icon: string}[]}
  */
 const weatherLabels = [
-    { codes: [0], label: 'Clear sky' },
-    { codes: [1], label: 'Mainly clear' },
-    { codes: [2], label: 'Partly cloudy' },
-    { codes: [3], label: 'Overcast' },
-    { codes: [45], label: 'Fog' },
-    { codes: [48], label: 'Freezing fog' },
-    { codes: [51, 53, 55], label: 'Drizzle' },
-    { codes: [56, 57], label: 'Freezing drizzle' },
-    { codes: [61, 63, 65], label: 'Rain' },
-    { codes: [66, 67], label: 'Freezing rain' },
-    { codes: [71, 73, 75], label: 'Snow' },
-    { codes: [77], label: 'Snow grains' },
-    { codes: [80, 81, 82], label: 'Rain showers' },
-    { codes: [85, 86], label: 'Snow showers' },
-    { codes: [95], label: 'Thunderstorm' },
-    { codes: [96, 99], label: 'Thunderstorm with hail' },
+    { codes: [0], label: 'Clear sky', icon: '☀️' },
+    { codes: [1], label: 'Mainly clear', icon: '🌤️' },
+    { codes: [2], label: 'Partly cloudy', icon: '⛅' },
+    { codes: [3], label: 'Overcast', icon: '☁️' },
+    { codes: [45], label: 'Fog', icon: '🌫️' },
+    { codes: [48], label: 'Freezing fog', icon: '🌫️' },
+    { codes: [51, 53, 55], label: 'Drizzle', icon: '🌦️' },
+    { codes: [56, 57], label: 'Freezing drizzle', icon: '🌧️' },
+    { codes: [61, 63, 65], label: 'Rain', icon: '🌧️' },
+    { codes: [66, 67], label: 'Freezing rain', icon: '🌧️' },
+    { codes: [71, 73, 75], label: 'Snow', icon: '❄️' },
+    { codes: [77], label: 'Snow grains', icon: '❄️' },
+    { codes: [80, 81, 82], label: 'Rain showers', icon: '🌧️' },
+    { codes: [85, 86], label: 'Snow showers', icon: '🌨️' },
+    { codes: [95], label: 'Thunderstorm', icon: '⛈️' },
+    { codes: [96, 99], label: 'Thunderstorm with hail', icon: '⛈️' },
 ]
 
 /**
@@ -95,45 +96,48 @@ export default function Weather ( )  {
     }, [])
     
 
- return (
-    <div className="weather">
-        <h3>Weather</h3>
+    return (
+        <section className={styles.weather} aria-label="Weather">
+            <h3>Weather</h3>
+            <div className={styles.cities}>
+                {cities.map((city, index) => {
+                    const result = weatherResults?.[index]
+                    const temperature = result?.current?.temperature_2m
+                    const unit = result?.current_units?.temperature_2m
+                    const weather = result?.current?.weather_code
+                    const weatherGroup = weatherLabels.find(group => group.codes.includes(weather))
+                    const localTime = new Intl.DateTimeFormat('es-ES', {
+                        timeZone: city.timezone,
+                        hour: '2-digit',
+                        minute: '2-digit',
+                    }).format(now)
 
-      {cities.map((city, index) => 
-       {const result = weatherResults ?.[index]            
-        const temperature = result ?.current ?.temperature_2m
-        const unit = result ?.current_units ?.temperature_2m
-        const weather = result ?.current ?.weather_code
-        const weatherGroup = weatherLabels.find( (group) => {
-          return group.codes.includes( weather)
-          })
-        const formatter = new Intl.DateTimeFormat('es-ES', {
-          timeZone: city.timezone,
-          hour: '2-digit',
-          minute: '2-digit',
-        })
-        const localTime = formatter.format(now)
-
-        return (
-          <p key={city.cityName}>
-            {city.cityName}
-            {Number.isFinite(temperature) && (
-              <span>
-                {' · '}{temperature} {unit}
-                {Number.isFinite(weather) && (
-                  <span>{' - '}{weatherGroup?.label ?? 'Unknown Conditions'}</span>
-                )}
-              </span>
-            )}
-            <span>{' - '}{localTime}</span>
-          </p>
-        )
-      })}
-        {weatherResults === null && !weatherError && <p>Loading weather...</p>}
-        {weatherError && <p>Weather unavailable</p>}
-
-    </div>   
-)}
+                    return (
+                        <article key={city.cityName} className={styles.city}>
+                            <div className={styles.cityHeader}>
+                                <h4>{city.cityName}</h4>
+                                <span className={styles.clock} aria-label={`Local time: ${localTime}`}>{localTime}</span>
+                            </div>
+                            {Number.isFinite(temperature) && (
+                                <div className={styles.conditions}>
+                                    <strong>{temperature} {unit}</strong>
+                                    {Number.isFinite(weather) && (
+                                        <span>
+                                            {weatherGroup && <span aria-hidden="true">{weatherGroup.icon} </span>}
+                                            {weatherGroup?.label ?? 'Unknown conditions'}
+                                        </span>
+                                    )}
+                                </div>
+                            )}
+                        </article>
+                    )
+                })}
+            </div>
+            {weatherResults === null && !weatherError && <p role="status">Loading weather...</p>}
+            {weatherError && <p role="status">Weather unavailable</p>}
+        </section>
+    )
+}
 
 /** @type {WeatherCity} */
 const bilbao = {

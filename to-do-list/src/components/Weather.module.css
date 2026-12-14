@@ -1,0 +1,68 @@
+.weather {
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+  border-top: 0.1rem solid var(--line);
+}
+
+.weather h3 {
+  font-size: 2.3rem;
+  margin-bottom: 1rem;
+}
+
+.cities {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.city {
+  padding: 1.2rem;
+  border: 0.1rem solid var(--edge);
+  border-radius: 1.4rem;
+  background: var(--reflection), var(--surface);
+  box-shadow: var(--raised);
+}
+
+.cityHeader, .conditions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+
+.cityHeader h4 {
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+.clock {
+  padding: 0.2rem 0.7rem;
+  background: var(--track);
+  box-shadow: var(--inset);
+  font-size: 1.4rem;
+  border-radius: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.conditions {
+  margin-top: 0.6rem;
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+
+.conditions strong {
+  font-size: 2rem;
+  color: var(--text);
+}
+
+.conditions span[aria-hidden] {
+  display: inline-block;
+  font-size: 2rem;
+  filter: drop-shadow(0 0.2rem 0.2rem var(--depth));
+}
+
+.weather p {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 1.4rem;
+}

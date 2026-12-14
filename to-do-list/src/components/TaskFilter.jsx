@@ -36,6 +36,7 @@ export default function TaskFilter({ filter, setFilter }) {
         onClick={() => document.getElementById('task-input')?.focus()}
       >
         <Icon name="plus" />
+        <span>New task</span>
       </button>
     </div>
   )
