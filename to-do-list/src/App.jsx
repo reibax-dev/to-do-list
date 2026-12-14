@@ -7,6 +7,7 @@ import TaskCount from './components/TaskCount.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import Icon from './components/Icon.jsx'
 import TaskProgress from './components/TaskProgress.jsx'
+import Weather from './components/Weather.jsx'
 import styles from './App.module.css'
 
 const TASKS_STORAGE_KEY = 'todo-list-tasks'
@@ -183,6 +184,7 @@ function App() {
 
           <aside className={styles.progress} aria-label="Task overview">
             <TaskProgress totalCount={tasks.length} completeCount={completeCount} />
+            <Weather  />
           </aside>
         </div>
       </main>
