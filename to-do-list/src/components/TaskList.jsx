@@ -1,10 +1,10 @@
-import TaskItem from "./TaskItem.jsx";
-
+import TaskItem from './TaskItem.jsx'
+import styles from './TaskList.module.css'
 
 const messages = {
-    all: 'Any Task ?',
-    pending: 'No Pending Tasks',
-    completed: 'No Completed Tasks',
+  all: { title: 'No tasks yet', hint: 'Add your first task above to get started.' },
+  pending: { title: 'No pending tasks', hint: 'New tasks will appear here.' },
+  completed: { title: 'No completed tasks', hint: 'Check off a task to see it here.' },
 }
 
 /**
@@ -17,16 +17,23 @@ const messages = {
  * @param {(id: string) => void} props.onDelete - Borra la tarea con ese ID.
  */
 export default function TaskList({ tasks, filter, onToggle, onDelete }) {
-    if (tasks.length === 0) {
-        return <p> {messages[filter]}</p>
-    }
+  if (tasks.length === 0) {
+    const { title, hint } = messages[filter]
 
     return (
-        <ul>
-            { tasks.map( task => (
-                <TaskItem key = {task.id} task = {task} onToggle = {onToggle} onDelete = {onDelete} />
-            ))}
-        </ul>
+      <div className={styles.empty} role="status">
+        <img src="/checklist.svg" alt="" />
+        <h3>{title}</h3>
+        <p>{hint}</p>
+      </div>
     )
+  }
 
-};
+  return (
+    <ul className={styles.list}>
+      {tasks.map(task => (
+        <TaskItem key={task.id} task={task} onToggle={onToggle} onDelete={onDelete} />
+      ))}
+    </ul>
+  )
+}

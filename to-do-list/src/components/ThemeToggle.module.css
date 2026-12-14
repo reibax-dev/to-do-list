@@ -1,0 +1,28 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 9.2rem;
+  min-height: 4.6rem;
+  padding: 0.4rem;
+  border-radius: 3rem;
+  color: var(--muted);
+  background: var(--track);
+}
+
+.toggle svg {
+  box-sizing: content-box;
+  padding: 0.9rem;
+  border-radius: 50%;
+}
+
+.toggle[aria-pressed='false'] svg:first-child,
+.toggle[aria-pressed='true'] svg:last-child {
+  color: var(--accent);
+  background: var(--selected);
+  box-shadow: 0 0.2rem 0.6rem rgb(36 22 17 / 18%);
+}
+
+.toggle:hover {
+  box-shadow: 0 0 0 0.1rem var(--accent);
+}

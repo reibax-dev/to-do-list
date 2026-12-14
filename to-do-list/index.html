@@ -2,9 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/taskflow.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>to-do-list</title>
+    <title>Taskflow · My tasks</title>
+    <script>
+      // Aplica la preferencia antes del primer renderizado para evitar un destello claro.
+      try {
+        if (localStorage.getItem('todo-list-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      } catch {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

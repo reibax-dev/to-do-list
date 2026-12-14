@@ -5,7 +5,9 @@ import TaskList from './components/TaskList.jsx'
 import TaskFilter from './components/TaskFilter.jsx'
 import TaskCount from './components/TaskCount.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
-import './App.css'
+import Icon from './components/Icon.jsx'
+import TaskProgress from './components/TaskProgress.jsx'
+import styles from './App.module.css'
 
 const TASKS_STORAGE_KEY = 'todo-list-tasks'
 const THEME_STORAGE_KEY = 'todo-list-theme'
@@ -122,18 +124,70 @@ function App() {
     visibleTasks = tasks.filter(task => task.done)
   }
 
+  const today = new Date()
+  const addedToday = tasks.filter(task =>
+    new Date(task.createAt).toDateString() === today.toDateString()
+  ).length
+
   return (
-    <>
-      <ThemeToggle theme={theme} setTheme={setTheme} />
-      <Form onAdd = {addTask} />
-      <p>{filter.toUpperCase()}</p>
-      <TaskList tasks = {visibleTasks} filter={filter} onToggle = { toggleTask } onDelete = { deleteTask }/>
-      <TaskFilter filter = {filter} setFilter = { setFilter} />
-      <TaskCount totalCount = {tasks.length} pendingCount = {pendingCount} completeCount = {completeCount } onDeleteCompleted={deleteCompleted} />
-    </>
+    <div className={styles.dashboard}>
+      <header className={styles.header}>
+        <div className={styles.brand}>
+          <img src="/taskflow.svg" alt="" />
+          Taskflow
+        </div>
+        <span className={styles.date}>
+          <Icon name="calendar" />
+          {today.toLocaleDateString('en-US', { dateStyle: 'full' })}
+        </span>
+        <ThemeToggle theme={theme} setTheme={setTheme} />
+      </header>
+
+      <main className={styles.panel}>
+        <div className={styles.heading}>
+          <h1>My tasks</h1>
+          <Form onAdd={addTask} />
+        </div>
+
+        <TaskCount
+          totalCount={tasks.length}
+          pendingCount={pendingCount}
+          completeCount={completeCount}
+          addedToday={addedToday}
+        />
+        <TaskFilter filter={filter} setFilter={setFilter} />
+
+        <div className={styles.content}>
+          <section className={styles.tasks} aria-labelledby="list-heading">
+            <div className={styles.toolbar}>
+              <h2 id="list-heading">{filter} tasks</h2>
+              <button
+                type="button"
+                className={styles.clear}
+                onClick={deleteCompleted}
+                disabled={completeCount === 0}
+                aria-label="Delete completed"
+                title="Delete completed"
+              >
+                <Icon name="trash" />
+                <span>Delete completed</span>
+              </button>
+            </div>
+            <TaskList
+              tasks={visibleTasks}
+              filter={filter}
+              onToggle={toggleTask}
+              onDelete={deleteTask}
+            />
+          </section>
+
+          <aside className={styles.progress} aria-label="Task overview">
+            <TaskProgress totalCount={tasks.length} completeCount={completeCount} />
+          </aside>
+        </div>
+      </main>
+    </div>
   )
 }
 
 export default App
-  
-

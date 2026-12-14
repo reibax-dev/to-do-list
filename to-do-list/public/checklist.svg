@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 156" fill="none">
+  <defs>
+    <linearGradient id="back" x2=".8" y2="1">
+      <stop stop-color="#ebd4bc"/>
+      <stop offset="1" stop-color="#bc9475"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".6" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#f8eee4" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".4" y2="1">
+      <stop stop-color="#7e9788"/>
+      <stop offset="1" stop-color="#365349"/>
+    </linearGradient>
+    <filter id="shadow" x="-60%" width="220%" y="-50%" height="220%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#4c311f" flood-opacity=".28"/>
+    </filter>
+    <path id="star" d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10"/>
+  </defs>
+  <g filter="url(#shadow)">
+    <rect x="51" y="21" width="79" height="100" rx="14" fill="url(#back)" stroke="#f7e0ce" transform="rotate(-16 90 71)"/>
+    <g transform="rotate(10 104 76)">
+      <rect x="64" y="24" width="80" height="102" rx="14" fill="url(#paper)" stroke="#fff" stroke-width="2"/>
+      <rect x="86" y="17" width="36" height="15" rx="6" fill="url(#blue)" stroke="#cbd7d1"/>
+      <path d="M98 54h31M98 75h31M98 96h16" stroke="#d3c4b8" stroke-width="5" stroke-linecap="round"/>
+      <path d="m77 53 4 4 7-8m-11 25 4 4 7-8" stroke="#688474" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="82" cy="96" r="4.5" stroke="#d3c4b8" stroke-width="3"/>
+    </g>
+    <circle cx="135" cy="108" r="26" fill="url(#blue)" stroke="#eaf3ec" stroke-width="2"/>
+    <path d="m123 108 8 8 16-17" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <use href="#star" x="30" y="85" fill="#bc8a54"/>
+  <use href="#star" x="170" y="45" fill="#926d50"/>
+  <use href="#star" transform="translate(48 18) scale(.6)" fill="#fff"/>
+  <circle cx="166" cy="74" r="3" fill="#fff"/>
+  <circle cx="43" cy="112" r="3" fill="#b8a596"/>
+</svg>
