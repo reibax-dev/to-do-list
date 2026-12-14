@@ -15,12 +15,13 @@
 }
 
 .empty img {
-  width: 13rem;
+  width: 15rem;
+  filter: drop-shadow(0 0.8rem 0.8rem var(--depth));
   margin-bottom: 1rem;
 }
 
 .empty h3 {
-  font-size: 2rem;
+  font-size: 2.4rem;
   letter-spacing: -0.07rem;
 }
 

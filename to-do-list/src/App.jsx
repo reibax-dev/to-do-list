@@ -135,7 +135,7 @@ function App() {
       <header className={styles.header}>
         <div className={styles.brand}>
           <img src="/taskflow.svg" alt="" />
-          Taskflow
+          <h1>My Task</h1>
         </div>
         <span className={styles.date}>
           <Icon name="calendar" />
@@ -146,8 +146,8 @@ function App() {
 
       <main className={styles.panel}>
         <div className={styles.heading}>
-          <h1>My tasks</h1>
           <Form onAdd={addTask} />
+          <TaskFilter filter={filter} setFilter={setFilter} />
         </div>
 
         <TaskCount
@@ -156,7 +156,6 @@ function App() {
           completeCount={completeCount}
           addedToday={addedToday}
         />
-        <TaskFilter filter={filter} setFilter={setFilter} />
 
         <div className={styles.content}>
           <section className={styles.tasks} aria-labelledby="list-heading">

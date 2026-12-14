@@ -2,7 +2,8 @@
   display: flex;
   align-items: center;
   padding: 0.6rem 0.6rem 0.6rem 1.6rem;
-  background: var(--surface);
+  background: var(--reflection), var(--surface);
+  box-shadow: var(--raised);
   border: 0.1rem solid var(--edge);
   border-radius: 1.5rem;
 }
@@ -23,6 +24,7 @@
 
 .row input {
   appearance: none;
+  box-shadow: var(--inset);
   display: grid;
   place-items: center;
   flex: none;
@@ -36,6 +38,7 @@
 
 .row input:checked {
   background: var(--primary);
+  box-shadow: var(--raised);
   border-color: transparent;
 }
 
@@ -58,7 +61,9 @@
   place-items: center;
   width: 4.4rem;
   height: 4.4rem;
-  border-radius: 1rem;
+  border-radius: 50%;
+  background: var(--reflection), var(--surface);
+  box-shadow: var(--bevel);
   color: var(--muted);
 }
 
