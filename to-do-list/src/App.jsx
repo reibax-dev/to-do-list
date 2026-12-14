@@ -135,7 +135,7 @@ function App() {
       <header className={styles.header}>
         <div className={styles.brand}>
           <img src="/taskflow.svg" alt="" />
-          <h1>My Task</h1>
+          <h1>To-Do List</h1>
         </div>
         <span className={styles.date}>
           <Icon name="calendar" />
