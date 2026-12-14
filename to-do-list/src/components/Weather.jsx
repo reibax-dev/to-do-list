@@ -25,6 +25,8 @@ export default function Weather ( )  {
     
     const [ weatherResults, setWeatherResults ] = useState ( null )
     const [weatherError, setWeatherError] = useState(false)
+    const [ now , setNow] = useState (() => new Date ())
+    
 
     useEffect(() => {
         async function loadWeather() {
@@ -52,6 +54,15 @@ export default function Weather ( )  {
         loadWeather()
     }, [])
 
+    useEffect(() => {
+        const intervalId = setInterval(() => {
+            setNow(new Date())
+        }, 1000)
+
+        return () => clearInterval(intervalId)
+    }, [])
+    
+
  return (
     <div className="weather">
         <h3>Weather</h3>
@@ -63,10 +74,29 @@ export default function Weather ( )  {
         const weather = result ?.current ?.weather_code
         const weatherGroup = weatherLabels.find( (group) => {
           return group.codes.includes( weather)
-          }) 
-        return <p key = {city.cityName}>{city.cityName} 
-        {Number.isFinite(temperature) && <span> {temperature} {unit} - 
-        {Number.isFinite(weather)}  <span> { weatherGroup ?. label ?? 'Unknown Conditions'} </span> </span>}</p>})}
+          })
+        const formatter = new Intl.DateTimeFormat('es-ES', {
+          timeZone: city.timezone,
+          hour: '2-digit',
+          minute: '2-digit',
+        })
+        const localTime = formatter.format(now)
+
+        return (
+          <p key={city.cityName}>
+            {city.cityName}
+            {Number.isFinite(temperature) && (
+              <span>
+                {' · '}{temperature} {unit}
+                {Number.isFinite(weather) && (
+                  <span>{' - '}{weatherGroup?.label ?? 'Unknown Conditions'}</span>
+                )}
+              </span>
+            )}
+            <span>{' - '}{localTime}</span>
+          </p>
+        )
+      })}
         {weatherResults === null && !weatherError && <p>Loading weather...</p>}
         {weatherError && <p>Weather unavailable</p>}
 
