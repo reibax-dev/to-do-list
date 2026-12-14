@@ -37,9 +37,14 @@ export default function Weather ( )  {
     <div className="weather">
         <h3>Weather</h3>
 
-      {cities.map((city) => {return <p key = {city.cityName}>{city.cityName}</p>})}
-       {weatherResults === null && !weatherError && <p>Loading weather...</p>}
-       {weatherError && <p>Weather unavailable</p>}
+      {cities.map((city, index) => 
+        { const result = weatherResults ?.[index]            
+          const temperature = result ?.current ?.temperature_2m
+          const unit = result ?.current_units ?.temperature_2m
+        return <p key = {city.cityName}>{city.cityName} 
+        {Number.isFinite(temperature) && <span> {temperature} {unit}</span>}</p>})}
+        {weatherResults === null && !weatherError && <p>Loading weather...</p>}
+        {weatherError && <p>Weather unavailable</p>}
 
     </div>   
 )}
