@@ -1,121 +1,193 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react'
+import { Task } from './models/task-model.js'
+import Form from './components/Form.jsx'
+import TaskList from './components/TaskList.jsx'
+import TaskFilter from './components/TaskFilter.jsx'
+import TaskCount from './components/TaskCount.jsx'
+import ThemeToggle from './components/ThemeToggle.jsx'
+import Icon from './components/Icon.jsx'
+import TaskProgress from './components/TaskProgress.jsx'
+import Weather from './components/Weather.jsx'
+import styles from './App.module.css'
+
+const TASKS_STORAGE_KEY = 'todo-list-tasks'
+const THEME_STORAGE_KEY = 'todo-list-theme'
+
+/**
+ * Recupera la lista guardada en localStorage.
+ * @returns {{id: string, description: string, done: boolean}[]} Tareas válidas guardadas o un array vacío si no se puede recuperar ninguna.
+ */
+function loadTask() {
+  try {
+    const savedTasks = localStorage.getItem(TASKS_STORAGE_KEY)
+    if (savedTasks === null) return []
+
+    const tasks = JSON.parse(savedTasks)
+    if (!Array.isArray(tasks)) return []
+
+    return tasks.filter(task =>
+      task !== null &&
+      typeof task === 'object' &&
+      typeof task.id === 'string' &&
+      typeof task.description === 'string' &&
+      typeof task.done === 'boolean'
+    )
+  } catch {
+    return []
+  }
+}
+
+/**
+ * Recupera la preferencia de tema guardada.
+ * @returns {'light' | 'dark'} Tema guardado o claro por defecto.
+ */
+function loadTheme() {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light'
+  } catch {
+    return 'light'
+  }
+}
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [ tasks, setTasks ] = useState ( loadTask)  
+  const [ filter , setFilter ] = useState ('all')
+  const [theme, setTheme] = useState(loadTheme)
+
+  useEffect (function saveTasks() {
+    try {
+      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify (tasks))
+    } catch (error) {
+      console.warn('Could not save tasks to localStorage.', error)
+    }
+  }, [tasks])
+
+  useEffect(function applyTheme() {
+    document.documentElement.dataset.theme = theme
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme)
+    } catch (error) {
+      console.warn('Could not save theme to localStorage.', error)
+    }
+  }, [theme])
+
+  /**
+   * Añade una tarea si la descripción contiene texto.
+   * @param {string} description - Texto introducido en el formulario.
+   */
+  function addTask (description) {
+    const text = description.trim()
+    if (!text) return
+
+    const newTask = new Task ( text )
+    setTasks( currentTasks => [...currentTasks, newTask])
+  }
+
+  /**
+   * Marca o desmarca una tarea como completada.
+   * @param {string} id - Identificador único de la tarea que se quiere cambiar.
+   */
+  function toggleTask(id) {
+    setTasks( currentTasks => currentTasks.map (task => {
+      if (task.id !== id) return task
+
+      return { ...task, done: !task.done }
+    }))
+  }
+
+  /**
+   * Borra una tarea de la lista.
+   * @param {string} id - Identificador único de la tarea que se quiere borrar.
+   */
+  function deleteTask (id) {
+    setTasks ( currentTasks => currentTasks.filter (task => {
+      if (task.id !== id) return task
+
+    }))
+  }
+
+  /** 
+   * Borra las tareas completadas de la lista completa.
+   */
+  function deleteCompleted() {
+    setTasks(currentTasks => currentTasks.filter(task => !task.done))
+  }
+
+  const pendingCount = tasks.filter(task => !task.done).length
+  const completeCount = tasks.filter(task => task.done).length
+
+  let visibleTasks = tasks
+  if (filter === 'pending') {
+    visibleTasks = tasks.filter(task => !task.done)
+  }
+  if (filter === 'completed') {
+    visibleTasks = tasks.filter(task => task.done)
+  }
+
+  const today = new Date()
+  const addedToday = tasks.filter(task =>
+    new Date(task.createAt).toDateString() === today.toDateString()
+  ).length
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className={styles.dashboard}>
+      <header className={styles.header}>
+        <div className={styles.brand}>
+          <img src="/taskflow.svg" alt="" />
+          <h1>To-Do List</h1>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        <span className={styles.date}>
+          <Icon name="calendar" />
+          {today.toLocaleDateString('en-US', { dateStyle: 'full' })}
+        </span>
+        <ThemeToggle theme={theme} setTheme={setTheme} />
+      </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <main className={styles.panel}>
+        <div className={styles.heading}>
+          <Form onAdd={addTask} />
+          <TaskFilter filter={filter} setFilter={setFilter} />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <TaskCount
+          totalCount={tasks.length}
+          pendingCount={pendingCount}
+          completeCount={completeCount}
+          addedToday={addedToday}
+        />
+
+        <div className={styles.content}>
+          <section className={styles.tasks} aria-labelledby="list-heading">
+            <div className={styles.toolbar}>
+              <h2 id="list-heading">{filter} tasks</h2>
+              <button
+                type="button"
+                className={styles.clear}
+                onClick={deleteCompleted}
+                disabled={completeCount === 0}
+                aria-label="Delete completed"
+                title="Delete completed"
+              >
+                <Icon name="trash" />
+                <span>Delete completed</span>
+              </button>
+            </div>
+            <TaskList
+              tasks={visibleTasks}
+              filter={filter}
+              onToggle={toggleTask}
+              onDelete={deleteTask}
+            />
+          </section>
+
+          <aside className={styles.progress} aria-label="Task overview">
+            <TaskProgress totalCount={tasks.length} completeCount={completeCount} />
+            <Weather  />
+          </aside>
+        </div>
+      </main>
+    </div>
   )
 }
 

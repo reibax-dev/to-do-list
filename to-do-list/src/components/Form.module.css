@@ -1,0 +1,76 @@
+.form {
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.6rem 0.6rem 0.6rem 1.8rem;
+  background: var(--surface);
+  border: 0.1rem solid var(--edge);
+  border-radius: 4rem;
+  box-shadow: var(--inset);
+}
+
+.form > svg {
+  color: var(--muted);
+}
+
+.form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.form:focus-within {
+  box-shadow: var(--inset), 0 0 0 0.2rem var(--accent);
+}
+
+.form input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.form button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 4.6rem;
+  min-width: 4.6rem;
+  padding-inline: 1.8rem;
+  border-radius: 4rem;
+  background: var(--primary);
+  border: 0.1rem solid var(--edge);
+  color: var(--on-primary);
+  font-size: 1.5rem;
+  font-weight: 600;
+  box-shadow: var(--raised);
+}
+
+.form button:hover {
+  filter: brightness(0.9);
+}
+
+@media (max-width: 60rem) {
+  .form {
+    width: 100%;
+  }
+}
+
+@media (max-width: 36rem) {
+  .form {
+    gap: 0.4rem;
+    padding-left: 1.2rem;
+  }
+
+  .form button {
+    padding: 0;
+  }
+
+  .form > svg, .form span {
+    display: none;
+  }
+}

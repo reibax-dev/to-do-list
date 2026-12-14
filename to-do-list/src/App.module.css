@@ -1,0 +1,269 @@
+.dashboard {
+  max-width: 123rem;
+  margin-inline: auto;
+  padding: 3.2rem;
+}
+
+.dashboard::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  filter: var(--background-filter, none);
+  background: linear-gradient(var(--shade), var(--shade)),
+    var(--dashboard-background) center / cover no-repeat;
+}
+
+.header, .panel {
+  background: var(--solid);
+  border: 0.1rem solid var(--edge);
+  box-shadow: var(--shadow);
+}
+
+@supports (backdrop-filter: blur(1rem)) or (-webkit-backdrop-filter: blur(1rem)) {
+  .header, .panel {
+    background: var(--reflection), var(--glass);
+    -webkit-backdrop-filter: blur(1.8rem) saturate(125%);
+    backdrop-filter: blur(1.8rem) saturate(125%);
+  }
+}
+
+.header {
+  display: grid;
+  max-width: 61rem;
+  margin-inline: auto;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 0.9rem 1.6rem;
+  border-radius: 5rem;
+}
+
+.header > button {
+  justify-self: end;
+}
+
+.brand, .date, .toolbar, .clear {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 1rem;
+}
+
+.brand img {
+  width: 4rem;
+  border-radius: 50%;
+  box-shadow: var(--raised);
+}
+
+.date {
+  justify-self: center;
+  gap: 0.8rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 3rem;
+  background: var(--reflection), var(--surface);
+  box-shadow: var(--raised);
+  color: var(--muted);
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.date svg {
+  width: 1.7rem;
+}
+
+.panel {
+  position: relative;
+  margin-top: 2rem;
+  padding: 2.4rem;
+  border-radius: 3.4rem;
+}
+
+.toolbar {
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+
+.heading {
+  align-items: center;
+  margin-bottom: 2.4rem;
+}
+
+.brand h1 {
+  font-size: 3rem;
+  letter-spacing: -0.09rem;
+}
+
+.heading, .content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(26rem, 1fr);
+  gap: 1.6rem;
+}
+
+.content {
+  margin-top: 1.6rem;
+}
+
+.tasks, .progress {
+  padding: 2.4rem;
+  background: var(--reflection), var(--surface);
+  box-shadow: var(--raised);
+  border-radius: 2.2rem;
+  border: 0.1rem solid var(--edge);
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.toolbar {
+  padding-bottom: 1.2rem;
+  border-bottom: 0.1rem solid var(--line);
+}
+
+.content h2 {
+  font-size: 2.5rem;
+}
+
+.toolbar h2::first-letter {
+  text-transform: uppercase;
+}
+
+.clear {
+  gap: 0.6rem;
+  min-height: 4.4rem;
+  min-width: 4.4rem;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 550;
+  color: var(--danger);
+  padding-inline: 1.4rem;
+  border-radius: 2.4rem;
+  background: var(--reflection), var(--surface);
+  box-shadow: var(--raised);
+}
+
+.clear svg {
+  width: 1.7rem;
+}
+
+.clear:hover:enabled {
+  background-color: var(--hover);
+}
+
+.clear:disabled {
+  color: var(--muted);
+  box-shadow: var(--inset);
+  opacity: 0.78;
+}
+
+.dashboard button:enabled:active {
+  box-shadow: var(--inset);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard button {
+    transition: transform 150ms ease;
+  }
+
+  .dashboard button:enabled:active {
+    transform: translateY(0.18rem);
+  }
+}
+
+.progress {
+  align-self: start;
+}
+
+@media (max-width: 65rem), (max-height: 48rem) {
+  .dashboard {
+    padding: 2.4rem;
+  }
+
+  .panel, .tasks, .progress {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 56rem) {
+  .dashboard {
+    padding: 2rem;
+  }
+
+  .panel {
+    padding: 1.6rem;
+    border-radius: 2.6rem;
+  }
+
+
+  .heading, .content {
+    gap: 1rem;
+  }
+
+  .content {
+    margin-top: 1rem;
+  }
+
+  .heading {
+    margin-bottom: 1.6rem;
+  }
+}
+
+@media (max-width: 60rem) {
+  .dashboard {
+    padding: 1.6rem 1rem;
+  }
+
+  .heading {
+    margin-bottom: 1.2rem;
+  }
+}
+
+@media (max-width: 45rem) {
+  .header {
+    grid-template-columns: 1fr auto;
+    padding: 0.7rem 1.2rem;
+  }
+
+  .date {
+    display: none;
+  }
+
+  .panel {
+    padding: 1.6rem 1rem 1rem;
+    margin-top: 1.2rem;
+  }
+
+  .heading, .content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tasks, .progress {
+    padding: 1.4rem;
+    border-radius: 1.8rem;
+  }
+
+  .toolbar {
+    padding-bottom: 0.6rem;
+    gap: 0.4rem;
+  }
+
+  .brand h1 {
+    font-size: 2.5rem;
+  }
+
+  .content h2 {
+    font-size: 2.2rem;
+  }
+
+  .clear {
+    padding-inline: 0;
+  }
+
+  .clear span {
+    display: none;
+  }
+}

@@ -1,0 +1,43 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  background: var(--track);
+  box-shadow: var(--inset);
+  border: 0.1rem solid var(--edge);
+  border-radius: 2rem;
+}
+
+.filters button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 4.4rem;
+  flex: 1 0 auto;
+  background: var(--reflection), var(--surface);
+  box-shadow: var(--bevel);
+  padding: 0.6rem 1rem;
+  border-radius: 1.4rem;
+  font-size: 1.4rem;
+}
+
+.filters button:hover {
+  background: var(--hover);
+}
+
+.filters button[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--raised);
+  font-weight: 650;
+}
+
+@media (max-width: 74rem) {
+  .filters button {
+    flex: 1 1 40%;
+    padding-inline: 0.4rem;
+    font-size: 1.3rem;
+  }
+}
