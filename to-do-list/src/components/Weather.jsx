@@ -2,6 +2,26 @@
 import { useState , useEffect } from "react"
 
 
+/**
+ * Configuración de una ciudad para la consulta y el reloj local.
+ * @typedef {object} WeatherCity
+ * @property {string} cityName Nombre que se muestra en el widget.
+ * @property {number} latitude Latitud en grados decimales.
+ * @property {number} longitude Longitud en grados decimales.
+ * @property {string} timezone Identificador de zona horaria IANA.
+ */
+
+/**
+ * Campos de la respuesta de Open-Meteo que utiliza el widget.
+ * @typedef {object} WeatherResult
+ * @property {{temperature_2m: number, weather_code: number}} current Temperatura y código meteorológico actuales.
+ * @property {{temperature_2m: string}} current_units Unidad de la temperatura.
+ */
+
+/**
+ * Agrupa los códigos meteorológicos que se muestran con la misma descripción.
+ * @type {{codes: number[], label: string}[]}
+ */
 const weatherLabels = [
     { codes: [0], label: 'Clear sky' },
     { codes: [1], label: 'Mainly clear' },
@@ -21,14 +41,25 @@ const weatherLabels = [
     { codes: [96, 99], label: 'Thunderstorm with hail' },
 ]
 
+/**
+ * Muestra la temperatura, el estado del cielo y la hora local de cada ciudad.
+ * La hora procede del reloj del dispositivo y se formatea según la zona de la ciudad.
+ * @returns {import('react').ReactElement} Widget con las ciudades y el estado de la consulta.
+ */
 export default function Weather ( )  {
     
+    /** @type {[WeatherResult[] | null, import('react').Dispatch<import('react').SetStateAction<WeatherResult[] | null>>]} */
     const [ weatherResults, setWeatherResults ] = useState ( null )
     const [weatherError, setWeatherError] = useState(false)
     const [ now , setNow] = useState (() => new Date ())
     
 
     useEffect(() => {
+        /**
+         * Consulta ambas ciudades en una sola petición y guarda los resultados en el orden de cities.
+         * Activa el mensaje de error si la consulta o la lectura de la respuesta falla.
+         * @returns {Promise<void>}
+         */
         async function loadWeather() {
             const params = new URLSearchParams({
                 latitude: cities.map(city => city.latitude).join(','),
@@ -54,6 +85,7 @@ export default function Weather ( )  {
         loadWeather()
     }, [])
 
+    /** Actualiza el reloj cada segundo y detiene el intervalo al desmontar el widget. */
     useEffect(() => {
         const intervalId = setInterval(() => {
             setNow(new Date())
@@ -103,6 +135,7 @@ export default function Weather ( )  {
     </div>   
 )}
 
+/** @type {WeatherCity} */
 const bilbao = {
     cityName: 'Bilbao',
     latitude:43.26,
@@ -111,6 +144,7 @@ const bilbao = {
 
 }
 
+/** @type {WeatherCity} */
 const bangkok = {
     cityName: 'Bangkok',
     latitude: 13.76,
@@ -120,4 +154,8 @@ const bangkok = {
 }
 
 
+/**
+ * Orden compartido por las coordenadas enviadas y las filas del widget.
+ * @type {WeatherCity[]}
+ */
 const cities = [ bilbao, bangkok ]
